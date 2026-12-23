@@ -143,11 +143,13 @@ jobs:
       - name: Retrieve core package
         if: ${{ steps.asset_info.outputs.asset_type == 'core' }}
         uses: actions/download-artifact@v8
+        with:
+          name: arduino-core-package
+          path: arduino-core-package
   
       - name: Install arduino core
         if: ${{ steps.asset_info.outputs.asset_type == 'core' }}
         run: |
-          # The package is downloaded in the directory arduino-core-package
           python ./arduino-devops/pckg-install-local.py --pckg-dir arduino-core-package
         
       - name: Install library dependencies
