@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0        
           submodules: 'recursive'
@@ -30,7 +30,7 @@ jobs:
           git submodule foreach --recursive 'git fetch --tags --force || true'
  
       - name: Checkout arduino-devops
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: Infineon/arduino-devops
           ref: ${{ inputs.called-ref }}
