@@ -1,7 +1,11 @@
 import os
 import platform
+import shutil
 import subprocess
 import sys
+import tempfile
+import urllib.request
+import zipfile
 
 def install_arduino_cli(version):
     system = platform.system()
@@ -30,19 +34,24 @@ def install_arduino_cli(version):
 
     elif system == "Windows":
         # Windows installation
-        try:
-            print(f"Installing arduino-cli version {version} on Windows...")
-            subprocess.run([
-                "powershell", "-Command",
-                f"Invoke-WebRequest -Uri https://downloads.arduino.cc/arduino-cli/arduino-cli_{version}_Windows_64bit.zip -OutFile arduino-cli.zip"
-            ], check=True)
-            subprocess.run(["powershell", "-Command", "Expand-Archive -Path arduino-cli.zip -DestinationPath ."], check=True)
-            subprocess.run(["powershell", "-Command", "Move-Item -Path .\\arduino-cli.exe -Destination C:\\Windows\\System32\\"], check=True)
-            subprocess.run(["powershell", "-Command", "Remove-Item -Path arduino-cli.zip"], check=True)
-            print("arduino-cli installed successfully!")
-        except subprocess.CalledProcessError as e:
-            print(f"Error during installation: {e}")
-            sys.exit(1)
+        print(f"Installing arduino-cli version {version} on Windows...")
+        url = f"https://downloads.arduino.cc/arduino-cli/arduino-cli_{version}_Windows_64bit.zip"
+        destination = os.path.join(os.environ["SystemRoot"], "System32", "arduino-cli.exe")
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            archive_path = os.path.join(temp_dir, "arduino-cli.zip")
+            urllib.request.urlretrieve(url, archive_path)
+
+            with zipfile.ZipFile(archive_path) as archive:
+                try:
+                    executable = archive.open("arduino-cli.exe")
+                except KeyError:
+                    raise FileNotFoundError("arduino-cli.exe is missing from the downloaded archive")
+
+                with executable, open(destination, "wb") as installed:
+                    shutil.copyfileobj(executable, installed)
+
+        print("arduino-cli installed successfully!")
 
     else:
         print(f"Unsupported operating system: {system}")
