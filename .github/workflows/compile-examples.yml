@@ -36,14 +36,14 @@ jobs:
 
     steps:
       - name: Checkout repository 
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: true
           fetch-tags: true
           fetch-depth: 0
 
       - name: Checkout arduino-devops 
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: Infineon/arduino-devops
           ref: ${{ inputs.called-ref }}
@@ -94,7 +94,7 @@ jobs:
 
       - name: Upload core assets
         if: ${{ steps.asset_info.outputs.asset_type == 'core' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with: 
           name: arduino-core-package
           path: |
@@ -110,10 +110,10 @@ jobs:
 
     steps:
       - name: Checkout repository 
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Checkout arduino-devops
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: Infineon/arduino-devops
           ref: ${{ inputs.called-ref }}
@@ -142,7 +142,7 @@ jobs:
 
       - name: Retrieve core package
         if: ${{ steps.asset_info.outputs.asset_type == 'core' }}
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
   
       - name: Install arduino core
         if: ${{ steps.asset_info.outputs.asset_type == 'core' }}

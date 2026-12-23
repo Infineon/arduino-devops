@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository 
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: true
           fetch-tags: true
@@ -39,7 +39,7 @@ jobs:
           ssh-key: ${{ secrets.release-ssh-key }}
 
       - name: Checkout arduino-devops
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: Infineon/arduino-devops
           ref: ${{ inputs.called-ref }}
@@ -86,12 +86,12 @@ jobs:
 
       - name: Build release changelog
         id: build_changelog
-        uses: mikepenz/release-changelog-builder-action@v5
+        uses: mikepenz/release-changelog-builder-action@v6
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           name: ${{ steps.release_info.outputs.repo_name }} ${{ steps.release_info.outputs.tag }}
           tag_name: ${{ steps.release_info.outputs.tag }}
