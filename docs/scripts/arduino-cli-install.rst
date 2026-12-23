@@ -47,10 +47,10 @@ The script performs the following steps based on your operating system:
 
 **Windows:**
 
-1. Downloads the Windows zip archive using PowerShell
-2. Extracts the archive
-3. Moves the executable to ``C:\Windows\System32\`` (requires administrator privileges)
-4. Cleans up temporary files
+1. Downloads the Windows zip archive using Python
+2. Extracts the executable from the archive
+3. Writes the executable to ``C:\Windows\System32\`` (requires administrator privileges)
+4. Cleans up the temporary archive
 
 Prerequisites
 -------------
@@ -59,7 +59,7 @@ Prerequisites
 - Internet connection to download Arduino CLI
 - Administrator/sudo privileges for system-wide installation
 - On Linux/macOS: ``curl`` and ``tar`` commands available
-- On Windows: PowerShell available
+- On Windows: no additional extraction tools are required
 
 .. note::
     The script installs Arduino CLI system-wide, making it available from any directory in your terminal or command prompt.
