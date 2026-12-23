@@ -83,7 +83,7 @@ jobs:
       
       # Steps only relevant for Arduino core
       - name: Core setup
-        if: ${{ inputs.core-setup-script  }} != null
+        if: ${{ inputs.core-setup-script != null }}
         run: |
           ${{ inputs.core-setup-script  }}
 
@@ -132,7 +132,7 @@ jobs:
           echo "asset_type="$asset_type"" >> $GITHUB_OUTPUT
 
       - name: Compile setup
-        if: ${{ inputs.ci-setup-script }} != null
+        if: ${{ inputs.ci-setup-script != null }}
         run: |
           ${{ inputs.ci-setup-script }}
 
