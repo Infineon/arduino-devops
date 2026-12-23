@@ -138,7 +138,7 @@ jobs:
 
       - name: Install arduino-cli
         run: |
-          python ./arduino-devops/arduino-cli-install.py 1.2.0
+          python ./arduino-devops/arduino-cli-install.py 1.6.1
 
       - name: Retrieve core package
         if: ${{ steps.asset_info.outputs.asset_type == 'core' }}
